@@ -22,3 +22,6 @@ A JetBrains IDE port of the `gguf-editor` VS Code extension.
 ```
 
 The plugin ZIP is produced under `build/distributions`.
+
+## Reference
+https://github.com/mochiyaki/gguf-editor

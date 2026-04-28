@@ -1,0 +1,48 @@
+<idea-plugin>
+    <id>com.github.gguf.editor</id>
+    <name>GGUF Editor</name>
+    <version>0.1.5</version>
+    <vendor url="https://github.com/mochiyaki/gguf-editor">gguf</vendor>
+
+    <description><![CDATA[
+        <p>View, inspect, search, and edit GGUF model metadata from JetBrains IDEs.</p>
+        <h3>Features</h3>
+        <ul>
+            <li>Open <code>.gguf</code> files from the Project View context menu</li>
+            <li>Inspect metadata keys, values, tensor names, tensor shapes, and quantization types</li>
+            <li>Search metadata and tensors</li>
+            <li>Edit metadata values and tensor names</li>
+            <li>Hide or delete tensor rows from the current editor session</li>
+            <li>Save changes to a new GGUF file while preserving tensor data</li>
+            <li>Configurable maximum displayed array elements</li>
+        </ul>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <ul>
+            <li><b>0.1.5</b> — JetBrains port of the VS Code GGUF editor.</li>
+        </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.github.gguf.editor.GgufEditorSettingsState"/>
+        <applicationConfigurable
+            instance="com.github.gguf.editor.GgufEditorSettingsConfigurable"
+            displayName="GGUF Editor"
+            id="com.github.gguf.editor.settings"
+            parentId="tools"/>
+    </extensions>
+
+    <actions>
+        <action
+            id="GgufEditor.Open"
+            class="com.github.gguf.editor.OpenGgufEditorAction"
+            text="Open GGUF Editor"
+            description="Open this GGUF file in the GGUF editor">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

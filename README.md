@@ -2,6 +2,8 @@
 
 A JetBrains IDE port of the `gguf-editor` VS Code extension.
 
+![screenshot](https://raw.githubusercontent.com/calcuis/gguf-editor-jetbrains/master/demo.gif)
+
 ## Features
 
 - Open `.gguf` files from the Project View context menu.
